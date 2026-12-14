@@ -1,0 +1,37 @@
+version: 2
+updates:
+- package-ecosystem: "github-actions"
+  directory: "/"
+  schedule:
+    interval: "weekly"
+  open-pull-requests-limit: 1
+  groups:
+    actions:
+      patterns: ["*"]
+    actions-security:
+      applies-to: security-updates
+      patterns: ["*"]
+- package-ecosystem: "npm"
+  directory: "/"
+  schedule:
+    interval: "weekly"
+  open-pull-requests-limit: 1
+  groups:
+    node-packages:
+      patterns: ["*"]
+    node-packages-security:
+      applies-to: security-updates
+      patterns: ["*"]
+- package-ecosystem: "gomod"
+  directories:
+    - "/packages/gateway"
+    - "/packages/graphql-server"
+  schedule:
+    interval: "weekly"
+  open-pull-requests-limit: 1
+  groups:
+    go-modules:
+      patterns: ["*"]
+    go-modules-security:
+      applies-to: security-updates
+      patterns: ["*"]
